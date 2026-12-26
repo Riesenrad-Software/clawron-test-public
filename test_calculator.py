@@ -2,7 +2,7 @@
 
 import unittest
 
-from calculator import add
+from calculator import add, subtract
 
 
 class TestAdd(unittest.TestCase):
@@ -14,6 +14,17 @@ class TestAdd(unittest.TestCase):
 
     def test_zero(self):
         self.assertEqual(add(0, 0), 0)
+
+
+class TestSubtract(unittest.TestCase):
+    def test_positive_numbers(self):
+        self.assertEqual(subtract(5, 3), 2)
+
+    def test_negative_numbers(self):
+        self.assertEqual(subtract(-4, -6), 2)
+
+    def test_zero(self):
+        self.assertEqual(subtract(0, 0), 0)
 
 
 if __name__ == "__main__":
