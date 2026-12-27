@@ -35,6 +35,7 @@ class TestClamp(unittest.TestCase):
             ("within range", 5, 0, 10, 5),
             ("equal to minimum", 0, 0, 10, 0),
             ("equal to maximum", 10, 0, 10, 10),
+            ("identical minimum and maximum", 5, 3, 3, 3),
         ]
         for description, value, minimum, maximum, expected in cases:
             with self.subTest(description=description):
