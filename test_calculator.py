@@ -28,27 +28,37 @@ class TestSubtract(unittest.TestCase):
 
 
 class TestClamp(unittest.TestCase):
-    def test_value_below_minimum_returns_minimum(self):
-        self.assertEqual(clamp(-5, 0, 10), 0)
-
-    def test_value_above_maximum_returns_maximum(self):
-        self.assertEqual(clamp(15, 0, 10), 10)
-
-    def test_value_within_range_is_unchanged(self):
-        self.assertEqual(clamp(5, 0, 10), 5)
-
-    def test_value_equal_to_minimum_is_unchanged(self):
-        self.assertEqual(clamp(0, 0, 10), 0)
-
-    def test_value_equal_to_maximum_is_unchanged(self):
-        self.assertEqual(clamp(10, 0, 10), 10)
+    def test_clamps_value_into_inclusive_range(self):
+        cases = [
+            ("below minimum", -5, 0, 10, 0),
+            ("above maximum", 15, 0, 10, 10),
+            ("within range", 5, 0, 10, 5),
+            ("equal to minimum", 0, 0, 10, 0),
+            ("equal to maximum", 10, 0, 10, 10),
+        ]
+        for description, value, minimum, maximum, expected in cases:
+            with self.subTest(description=description):
+                self.assertEqual(clamp(value, minimum, maximum), expected)
 
     def test_minimum_greater_than_maximum_raises_value_error(self):
-        with self.assertRaises(ValueError):
-            clamp(5, 10, 0)
+        cases = [
+            ("integers", 5, 10, 0),
+            ("floats", 0.5, 1.0, 0.0),
+        ]
+        for description, value, minimum, maximum in cases:
+            with self.subTest(description=description):
+                with self.assertRaises(ValueError):
+                    clamp(value, minimum, maximum)
 
     def test_supports_floats(self):
-        self.assertEqual(clamp(1.5, 0.0, 1.0), 1.0)
+        cases = [
+            ("above maximum", 1.5, 0.0, 1.0, 1.0),
+            ("within range", 0.5, 0.0, 1.0, 0.5),
+            ("below minimum", -0.5, 0.0, 1.0, 0.0),
+        ]
+        for description, value, minimum, maximum, expected in cases:
+            with self.subTest(description=description):
+                self.assertEqual(clamp(value, minimum, maximum), expected)
 
 
 if __name__ == "__main__":
